@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The site is the Vite + React app in frontend/. Paths below are relative to base.
+[build]
+  base = "frontend"
+  # Install explicitly: Netlify preview builds started from the CLI don't install
+  # the packages in frontend/ first, which leaves "vite: not found".
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Tailwind CSS 4 needs Node 20 or later.
+  NODE_VERSION = "22"
+  # Vite inlines this public backend URL into the browser bundle, so it is
+  # exempt from secret scanning, which would otherwise fail the build.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_API_BASE"
