@@ -8,7 +8,6 @@ from datetime import date
 from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, Depends, HTTPException, Header
-from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -25,14 +24,6 @@ from .sync_service import sync_schemes_from_portals, EXAM_PREP_RESOURCES
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="SetuOne AI API v3", version="3.0.0")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 def ensure_admin_user(db: Session):
